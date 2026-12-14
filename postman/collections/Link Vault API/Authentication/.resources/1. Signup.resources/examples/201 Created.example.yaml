@@ -1,0 +1,27 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/auth/signup"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "name": "Ahmed Ali",
+        "email": "{{userEmail}}",
+        "password": "{{userPassword}}",
+        "confirmPassword": "{{userPassword}}"
+      }
+response:
+  statusCode: 201
+  statusText: Created
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "message": "Account registered successfully. A verification code has been sent to your email."
+      }
+order: 1000

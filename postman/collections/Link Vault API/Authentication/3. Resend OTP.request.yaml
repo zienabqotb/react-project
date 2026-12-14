@@ -1,0 +1,27 @@
+$kind: http-request
+description: |-
+  ### Public Endpoint (`@Public()`)
+  Generates and sends a fresh 4-digit OTP (valid for 10 minutes) to an unverified user's email.
+
+  **Rate Limiting Policy:**
+  - Maximum **5 resend attempts** allowed.
+  - After the 5th resend, further resend requests are **blocked for 1 hour** (`429 Too Many Requests`).
+  - Once the 1-hour block expires, the counter resets to `0` and resending is automatically reopened.
+
+  **Responses:**
+  - `200 OK`: New OTP sent, returns `remainingAttempts`.
+  - `400 Bad Request`: Account is already verified.
+  - `404 Not Found`: Account not found.
+  - `429 Too Many Requests`: User exceeded 5 resends and is blocked for 1 hour.
+url: "{{baseUrl}}/auth/resend-otp"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "{{userEmail}}"
+    }
+examples: ./.resources/3. Resend OTP.resources/examples
+order: 3000

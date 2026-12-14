@@ -8,9 +8,61 @@ import { FiUserPlus } from "react-icons/fi";
 import { FcGoogle } from "react-icons/fc";
 import { BsGithub } from "react-icons/bs";
 import { GoArrowRight } from "react-icons/go";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
+import * as YUP from "yup";
+import axios from "axios";
+import toast from "react-hot-toast";
+import { useContext } from "react";
+import { globalStore } from "../stores/MainStore";
 
 export default function Register() {
+  const navigate = useNavigate();
+    const {setEmail}=useContext(globalStore);
+  
+  let handleRegister = async (values) => {
+    const { fullName, email, password, confirm_Password } = values;
+    if (password !== confirm_Password) {
+            toast.error("password must be the same confirm password")
+    } else {
+      await axios
+        .post("https://linkvault-opal-ten.vercel.app/auth/signup", {
+          name: fullName,
+          email,
+          password,
+          confirmPassword: confirm_Password,
+        })
+        .then((res) => {
+          console.log(res);
+
+          toast.success(" Register are successfully");
+          setEmail(email)
+          localStorage.setItem("email",email)
+          setTimeout(() => {
+            navigate("/otp");
+          }, 2000);
+        })
+        .catch((err) => {
+          console.log(err);
+          toast.error("there is somthing wrong try Again");
+        });
+    }
+  };
+  const registerSchema = YUP.object({
+    fullName: YUP.string().required(),
+    email: YUP.string().required().email(),
+    password: YUP.string()
+      .required()
+      .matches(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])\S{8,128}$/,
+        "Password must contain uppercase, lowercase, number, and special character",
+      ),
+    confirm_Password: YUP.string()
+      .required()
+      .matches(
+        /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[^A-Za-z0-9])\S{8,128}$/,
+        "confirm Password must contain uppercase, lowercase, number, and special character",
+      ),
+  });
   return (
     <div className="bg-secondary pt-4 lg:min-h-screen xl:pt-16  flex flex-col items-center lg:pt-14 md:pt-10 font-display font-light ">
       <h1 className=" text-2xl md:text-3xl xl:text-4xl text-primary font-bold mb-4">
@@ -28,8 +80,9 @@ export default function Register() {
           confirm_Password: "",
           agreeToTerms: false,
         }}
+        validationSchema={registerSchema}
         onSubmit={(values, { resetForm }) => {
-          console.log(values);
+          handleRegister(values);
           resetForm();
         }}
       >
@@ -102,10 +155,8 @@ export default function Register() {
           <p className=" md:pt-8 flex justify-center items-center  text-[12px] leading-4 gap-1.5 text-[#90A1B9]">
             Already have an account?
             <span className="text-primary  cursor-pointer flex md:gap-1.5 items-center justify-center hover:underline">
-              <Link to="/login">
-                Sign in
-              </Link>
-              <GoArrowRight  className="text-sm hover:translate-x-1 transition-transform duration-300" />
+              <Link to="/login">Sign in</Link>
+              <GoArrowRight className="text-sm hover:translate-x-1 transition-transform duration-300" />
             </span>
           </p>
         </Form>

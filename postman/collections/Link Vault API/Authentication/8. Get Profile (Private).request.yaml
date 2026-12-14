@@ -1,0 +1,20 @@
+$kind: http-request
+description: |-
+  ### Private Endpoint (Protected by Global `AuthGuard`)
+  Returns the authenticated user's profile (excluding sensitive fields like `password`, `otp`, and `resetToken`).
+
+  **Headers:**
+  - `Authorization: Bearer {{accessToken}}`
+
+  **Responses:**
+  - `200 OK`: Authenticated user profile.
+  - `401 Unauthorized`: Missing, invalid, or expired Bearer token.
+  - `404 Not Found`: User no longer exists.
+url: "{{baseUrl}}/auth/profile"
+method: GET
+auth:
+  type: bearer
+  credentials:
+    token: "{{accessToken}}"
+examples: ./.resources/8. Get Profile (Private).resources/examples
+order: 8000

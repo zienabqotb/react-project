@@ -1,0 +1,11 @@
+$kind: http-request
+description: |-
+  ### Public Endpoint (`@Public()`)
+  Returns `Hello World!` to verify the API server is running.
+
+  **Responses:**
+  - `200 OK`: Server is up and running.
+url: "{{baseUrl}}/"
+method: GET
+examples: ./.resources/Health Check.resources/examples
+order: 1000

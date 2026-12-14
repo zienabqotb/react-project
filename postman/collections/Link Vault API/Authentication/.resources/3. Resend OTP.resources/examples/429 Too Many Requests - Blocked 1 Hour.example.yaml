@@ -1,0 +1,25 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/auth/resend-otp"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "email": "{{userEmail}}"
+      }
+response:
+  statusCode: 429
+  statusText: Too Many Requests
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "statusCode": 429,
+        "message": "Too many OTP resend attempts. Please try again in 60 minute(s)."
+      }
+order: 2000

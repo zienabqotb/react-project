@@ -1,0 +1,22 @@
+$kind: collection
+description: |-
+  # Link Vault Backend API
+
+  Complete authentication and user management API built with NestJS, MongoDB (Mongoose), JWT, Nodemailer, and Google OAuth.
+
+  ## Authentication Model
+  - All endpoints are **Private by default** via a global `AuthGuard`.
+  - Public endpoints are explicitly marked with `@Public()`.
+  - Private endpoints require an `Authorization: Bearer <accessToken>` header.
+  - Running **Login** or **Google Sign-In / Sign-Up** automatically saves the returned `accessToken` to the `{{accessToken}}` collection variable.
+
+  ## Environment / Collection Variables
+  - `baseUrl`: API base URL (default: `http://localhost:8000`)
+  - `accessToken`: JWT Bearer token (auto-populated on login)
+  - `userEmail`: Sample user email for testing
+  - `userPassword`: Sample strong password for testing
+variables:
+  baseUrl: http://localhost:8000
+  accessToken: ""
+  userEmail: ahmed@example.com
+  userPassword: Password1!

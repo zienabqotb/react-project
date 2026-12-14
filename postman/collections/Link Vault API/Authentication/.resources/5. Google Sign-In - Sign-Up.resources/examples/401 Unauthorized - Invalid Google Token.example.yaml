@@ -1,0 +1,26 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/auth/google"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "idToken": "<GOOGLE_ID_TOKEN_FROM_CLIENT>"
+      }
+response:
+  statusCode: 401
+  statusText: Unauthorized
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "message": "Invalid or expired Google token.",
+        "error": "Unauthorized",
+        "statusCode": 401
+      }
+order: 2000

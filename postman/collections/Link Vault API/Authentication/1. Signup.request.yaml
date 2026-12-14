@@ -1,0 +1,29 @@
+$kind: http-request
+description: |-
+  ### Public Endpoint (`@Public()`)
+  Registers a new unverified user and sends a 4-digit verification OTP (valid for 10 minutes) to their email.
+
+  **Validation Rules:**
+  - `name`: Required string
+  - `email`: Valid, unique email address (stored normalized in lowercase)
+  - `password`: Minimum 8 characters, at least 1 uppercase letter, 1 lowercase letter, 1 number, and 1 special character (`@$!%*?&`)
+  - `confirmPassword`: Must match `password`
+
+  **Responses:**
+  - `201 Created`: Account created and OTP sent.
+  - `400 Bad Request`: Email already exists, passwords do not match, or validation failed.
+url: "{{baseUrl}}/auth/signup"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "name": "Ahmed Ali",
+      "email": "{{userEmail}}",
+      "password": "{{userPassword}}",
+      "confirmPassword": "{{userPassword}}"
+    }
+examples: ./.resources/1. Signup.resources/examples
+order: 1000

@@ -1,12 +1,11 @@
-import { createContext } from "react";
+import { createContext, useState } from "react";
 export const globalStore = createContext();
 
 const MainStore=({children})=>{
-    const data ={
+const [email, setEmail] = useState(() => localStorage.getItem("email") || "");
 
-    }
     return(
-        <globalStore.Provider value={data}>
+        <globalStore.Provider value={{email,setEmail}}>
             {children}
         </globalStore.Provider>
     )

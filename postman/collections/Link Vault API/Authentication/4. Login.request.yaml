@@ -1,0 +1,33 @@
+$kind: http-request
+description: |-
+  ### Public Endpoint (`@Public()`)
+  Authenticates a verified user using email and password and returns a JWT `accessToken`.
+
+  > Automatically saves `accessToken` into the `{{accessToken}}` collection variable.
+
+  **Responses:**
+  - `200 OK`: Returns `accessToken` and `user` object.
+  - `401 Unauthorized`: Invalid credentials, unverified email, or Google-only account without a password.
+url: "{{baseUrl}}/auth/login"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "{{userEmail}}",
+      "password": "{{userPassword}}"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 200) {
+        const data = pm.response.json();
+        if (data.accessToken) {
+          pm.collectionVariables.set('accessToken', data.accessToken);
+        }
+      }
+    language: text/javascript
+examples: ./.resources/4. Login.resources/examples
+order: 4000

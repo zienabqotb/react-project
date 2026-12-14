@@ -1,0 +1,37 @@
+$kind: http-request
+name: 5. Google Sign-In / Sign-Up
+description: |-
+  ### Public Endpoint (`@Public()`)
+  Unified signup and login using a Google (Gmail) ID token obtained on the client via Google Sign-In.
+
+  - Verifies `idToken` against `GOOGLE_CLIENT_ID` using `google-auth-library`.
+  - If the user does not exist, creates a new verified account (`isNewUser: true`).
+  - If the user already exists, links `googleId` (if not already linked), marks verified, and logs in (`isNewUser: false`).
+  - Automatically saves `accessToken` into the `{{accessToken}}` collection variable.
+
+  **Responses:**
+  - `200 OK`: Returns `accessToken`, `isNewUser`, and `user` object.
+  - `401 Unauthorized`: Invalid/expired Google ID token or unverified Google email.
+  - `500 Internal Server Error`: `GOOGLE_CLIENT_ID` is missing in server environment.
+url: "{{baseUrl}}/auth/google"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "idToken": "<GOOGLE_ID_TOKEN_FROM_CLIENT>"
+    }
+scripts:
+  - type: afterResponse
+    code: |-
+      if (pm.response.code === 200) {
+        const data = pm.response.json();
+        if (data.accessToken) {
+          pm.collectionVariables.set('accessToken', data.accessToken);
+        }
+      }
+    language: text/javascript
+examples: ./.resources/5. Google Sign-In - Sign-Up.resources/examples
+order: 5000

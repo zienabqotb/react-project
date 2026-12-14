@@ -1,0 +1,13 @@
+# Use this workspace to collaborate
+workspace:
+  id: 716cd9f2-a218-4d7a-8082-5e88131acbdd
+
+cloudResources:
+  collections:
+    ../postman/collections/Link Vault API: b482660a-3a6b-4d24-8382-99ca72c10637
+
+# All resources in the `postman/` folder are automatically registered in Local View.
+# Point to additional files outside the `postman/` folder to register them individually. Example:
+#localResources:
+#  collections:
+#    - ../tests/E2E Test Collection/

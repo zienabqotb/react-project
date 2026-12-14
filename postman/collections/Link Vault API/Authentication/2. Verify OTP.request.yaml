@@ -1,0 +1,25 @@
+$kind: http-request
+description: |-
+  ### Public Endpoint (`@Public()`)
+  Verifies a user's email address using the 4-digit OTP sent during signup or resend.
+
+  **Validation Rules:**
+  - `email`: Valid email address
+  - `otp`: 4-digit numeric string
+
+  **Responses:**
+  - `200 OK`: Account verified; OTP fields and resend counters are cleared.
+  - `400 Bad Request`: Invalid email/OTP, expired OTP, or account already verified.
+url: "{{baseUrl}}/auth/verify-otp"
+method: POST
+headers:
+  Content-Type: application/json
+body:
+  type: text
+  content: |-
+    {
+      "email": "{{userEmail}}",
+      "otp": "1234"
+    }
+examples: ./.resources/2. Verify OTP.resources/examples
+order: 2000

@@ -1,0 +1,29 @@
+$kind: http-example
+request:
+  url: "{{baseUrl}}/auth/signup"
+  method: POST
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "name": "Ahmed Ali",
+        "email": "{{userEmail}}",
+        "password": "{{userPassword}}",
+        "confirmPassword": "{{userPassword}}"
+      }
+response:
+  statusCode: 400
+  statusText: Bad Request
+  headers:
+    Content-Type: application/json
+  body:
+    type: text
+    content: |-
+      {
+        "message": "An account with this email address already exists.",
+        "error": "Bad Request",
+        "statusCode": 400
+      }
+order: 2000

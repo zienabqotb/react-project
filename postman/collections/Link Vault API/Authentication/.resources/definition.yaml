@@ -1,0 +1,3 @@
+$kind: collection
+description: "Full authentication lifecycle: Signup, Verify OTP, Resend OTP (with 5-attempt / 1-hour block policy), Login, Google OAuth, Forgot Password, Reset Password, and Private Profile."
+order: 2000
