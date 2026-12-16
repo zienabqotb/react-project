@@ -14,15 +14,55 @@ import axios from "axios";
 import toast from "react-hot-toast";
 import { useContext } from "react";
 import { globalStore } from "../stores/MainStore";
+import { useGoogleLogin } from "@react-oauth/google";
 
 export default function Register() {
   const navigate = useNavigate();
-    const {setEmail}=useContext(globalStore);
-  
+  const { setEmail } = useContext(globalStore) || {};
+
+  const handleGoogleRegister = useGoogleLogin({
+    onSuccess: async (tokenResponse) => {
+      try {
+        const res = await axios.post(
+          "https://linkvault-opal-ten.vercel.app/auth/google",
+          {
+            accessToken: tokenResponse.access_token,
+          },
+        );
+
+        const appToken =
+          res.data?.accessToken ||
+          res.data?.token ||
+          res.data?.data?.accessToken;
+
+        if (appToken) {
+          localStorage.setItem("token", appToken);
+        }
+
+        const userEmail = res.data?.user?.email || res.data?.email || "";
+        if (userEmail) {
+          setEmail?.(userEmail);
+          localStorage.setItem("email", userEmail);
+        }
+
+        toast.success("Account created with Google");
+        setTimeout(() => {
+          navigate("/home");
+        }, 1000);
+      } catch (err) {
+        console.log("Google register error:", err.response?.data);
+        toast.error(err.response?.data?.message || "Google sign-up failed");
+      }
+    },
+    onError: () => {
+      toast.error("Google sign-up failed");
+    },
+  });
+
   let handleRegister = async (values) => {
     const { fullName, email, password, confirm_Password } = values;
     if (password !== confirm_Password) {
-            toast.error("password must be the same confirm password")
+      toast.error("password must be the same confirm password");
     } else {
       await axios
         .post("https://linkvault-opal-ten.vercel.app/auth/signup", {
@@ -35,8 +75,8 @@ export default function Register() {
           console.log(res);
 
           toast.success(" Register are successfully");
-          setEmail(email)
-          localStorage.setItem("email",email)
+          setEmail?.(email);
+          localStorage.setItem("email", email);
           setTimeout(() => {
             navigate("/otp");
           }, 2000);
@@ -47,6 +87,7 @@ export default function Register() {
         });
     }
   };
+
   const registerSchema = YUP.object({
     fullName: YUP.string().required(),
     email: YUP.string().required().email(),
@@ -63,12 +104,13 @@ export default function Register() {
         "confirm Password must contain uppercase, lowercase, number, and special character",
       ),
   });
+
   return (
-    <div className="bg-secondary pt-4 lg:min-h-screen xl:pt-16  flex flex-col items-center lg:pt-14 md:pt-10 font-display font-light ">
-      <h1 className=" text-2xl md:text-3xl xl:text-4xl text-primary font-bold mb-4">
+    <div className="bg-secondary pt-4 lg:min-h-screen xl:pt-16 flex flex-col items-center lg:pt-14 md:pt-10 font-display font-light">
+      <h1 className="text-2xl md:text-3xl xl:text-4xl text-primary font-bold mb-4">
         Create your account
       </h1>
-      <p className="w-[70%] mb-3  lg:w-[28%] md:w-[35%] text-center text-sm leading-[22.75px] text-[#90A1B9] lg:mb-8 md:mb-6">
+      <p className="w-[70%] mb-3 lg:w-[28%] md:w-[35%] text-center text-sm leading-[22.75px] text-[#90A1B9] lg:mb-8 md:mb-6">
         Join LinkVault to store, tag, and organize all your essential bookmarks
         in one secure vault.
       </p>
@@ -86,7 +128,7 @@ export default function Register() {
           resetForm();
         }}
       >
-        <Form className="w-[70%] flex flex-col gap-4 lg:w-[30%] md:w-[40%] bg-[#0F172BF2] border border-[#1D293D] rounded-2xl p-[31.8px] ">
+        <Form className="w-[70%] flex flex-col gap-4 lg:w-[30%] md:w-[40%] bg-[#0F172BF2] border border-[#1D293D] rounded-2xl p-[31.8px]">
           <Input
             type="text"
             name="fullName"
@@ -134,7 +176,7 @@ export default function Register() {
             <p>OR SIGN UP WITH</p>
             <div className="w-[33%] h-0.5 bg-[#1D293D]" />
           </div>
-          <div className="flex justify-center gap-4 ">
+          <div className="flex justify-center gap-4">
             <Button
               nameofButton="Google"
               iconLeft={<FcGoogle />}
@@ -142,6 +184,7 @@ export default function Register() {
               borderColor={"#1D293D"}
               className="flex-1"
               typeBtn="button"
+              onClick={() => handleGoogleRegister()}
             />
             <Button
               nameofButton="GitHub"
@@ -152,9 +195,9 @@ export default function Register() {
               typeBtn="button"
             />
           </div>
-          <p className=" md:pt-8 flex justify-center items-center  text-[12px] leading-4 gap-1.5 text-[#90A1B9]">
+          <p className="md:pt-8 flex justify-center items-center text-[12px] leading-4 gap-1.5 text-[#90A1B9]">
             Already have an account?
-            <span className="text-primary  cursor-pointer flex md:gap-1.5 items-center justify-center hover:underline">
+            <span className="text-primary cursor-pointer flex md:gap-1.5 items-center justify-center hover:underline">
               <Link to="/login">Sign in</Link>
               <GoArrowRight className="text-sm hover:translate-x-1 transition-transform duration-300" />
             </span>
